@@ -120,9 +120,9 @@ Tipo: **A** = automática (pytest), **M** = manual con evidencia.
 | T02 | Selección de clientes documentada | M | CA-01.2 | `data/processed/README.md` | ⬜ |
 | T03 | Fuerza bruta evalúa 24 rutas y halla el óptimo | A | CA-02.1 | `T03_fuerza_bruta.txt` | ⬜ |
 | T04 | Clarke–Wright devuelve ruta válida y su brecha vs. óptimo | A | CA-02.2, CA-02.3 | `T04_cw.txt` | ⬜ |
-| T05 | Codificación biyectiva, estados 24..31 inválidos | A | CA-03.1, CA-03.2 | pytest | ⬜ |
-| T06 | Oráculo invierte fase; amplificación ≥ 0,90 reproducible | A | CA-04.1, CA-04.2, CA-04.3 | `T06_histograma.png` | ⬜ |
-| T07 | Grover-mínimo = fuerza bruta en ≥ 18/20 corridas | A | CA-05.1, CA-05.2 | `T07_corridas.csv` | ⬜ |
+| T05 | Codificación biyectiva, estados 24..31 inválidos | A | CA-03.1, CA-03.2 | pytest `tests/test_t05_encoding.py` | ✅ |
+| T06 | Oráculo invierte fase; amplificación ≥ 0,90 reproducible | A | CA-04.1, CA-04.2, CA-04.3 | [`T06_histograma.png`](evidence/T06_histograma.png) (P = 0,999) | ✅ |
+| T07 | Grover-mínimo = fuerza bruta en ≥ 18/20 corridas | A | CA-05.1, CA-05.2 | [`T07_corridas.csv`](evidence/T07_corridas.csv) (20/20, costos de prueba) | ✅ |
 | T08 | Tabla y gráficos de comparación | A + M | CA-06.1, CA-06.2 | `T08_tabla.csv`, `T08_barras.png` | ⬜ |
 | T09 | Notebook se ejecuta completo en < 2 min | A | CA-07.1, RNF-01, RNF-02 | `T09_ejecucion.txt` | ⬜ |
 | T10 | Revisión del informe y diapositivas | M | CA-06.3, CA-07.2, CA-07.3 | checklist en PR | ⬜ |
