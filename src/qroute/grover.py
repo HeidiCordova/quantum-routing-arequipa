@@ -1,13 +1,15 @@
 """Oráculo, difusor y búsqueda con Grover (Qiskit + Aer).
 
-Responsable: Heidi. Cubre HU-04 (CA-04.1, CA-04.2, CA-04.3) y, en el siguiente
-paso, HU-05 (grover_minimum).
+Responsable: Heidi. Cubre HU-04 (CA-04.1, CA-04.2, CA-04.3) y HU-05
+(CA-05.1, CA-05.2) con grover_minimum.
 
 Convención de Qiskit: el qubit 0 es el bit menos significativo, así que el
 índice k se mide como la cadena format(k, "0nb").
 """
 
-from math import floor, pi, sqrt
+from math import ceil, floor, log2, pi, sqrt
+
+import numpy as np
 
 from qiskit import QuantumCircuit, transpile
 from qiskit_aer import AerSimulator
@@ -89,6 +91,61 @@ def grover_search(marked_indices, n_qubits: int, iterations: int | None = None,
     return sim.run(qc, shots=shots).result().get_counts()
 
 
-def grover_minimum(costs, n_qubits: int, seed: int | None = None):
-    """Búsqueda del mínimo con umbral iterativo (Dürr–Høyer). Devuelve (índice, costo, llamadas_al_oráculo)."""
-    raise NotImplementedError("HU-05: pendiente")
+def max_oracle_calls(n_qubits: int) -> int:
+    """Presupuesto de llamadas al oráculo de Dürr–Høyer: 22,5·sqrt(N) + 1,4·log2(N)^2."""
+    n = 2**n_qubits
+    return ceil(22.5 * sqrt(n) + 1.4 * log2(n) ** 2)
+
+
+def grover_minimum(costs, n_qubits: int, seed: int | None = None,
+                   max_calls: int | None = None) -> tuple[int, float, int]:
+    """Búsqueda del mínimo con umbral iterativo (Dürr–Høyer). Cubre HU-05.
+
+    costs[i] es el costo de la ruta con índice i; los índices >= len(costs)
+    (24..31 con 4 clientes) son inválidos y nunca se marcan.
+
+    1. Se elige una ruta al azar como umbral.
+    2. El oráculo marca las rutas con costo < umbral. Como no se sabe cuántas
+       son, se usa la estrategia BBHT: se prueba un número aleatorio de
+       iteraciones j en [0, m) y m crece ×6/5 en cada fallo.
+    3. Si la medición da una ruta más barata, pasa a ser el nuevo umbral.
+    4. Se repite hasta agotar el presupuesto de llamadas al oráculo.
+
+    Devuelve (índice, costo, llamadas_al_oráculo) (CA-05.2).
+    """
+    costs = [float(c) for c in costs]
+    n_valid = len(costs)
+    if not 0 < n_valid <= 2**n_qubits:
+        raise ValueError("Cantidad de costos incompatible con el número de qubits")
+    if max_calls is None:
+        max_calls = max_oracle_calls(n_qubits)
+    rng = np.random.default_rng(seed)
+    sim = AerSimulator()
+    cache: dict[tuple, QuantumCircuit] = {}  # (marcados, j) -> circuito transpilado
+
+    def measure_once(marked, j):
+        key = (tuple(marked), j)
+        if key not in cache:
+            cache[key] = transpile(grover_circuit(marked, n_qubits, j), sim)
+        result = sim.run(cache[key], shots=1, seed_simulator=int(rng.integers(2**31))).result()
+        return int(next(iter(result.get_counts())), 2)
+
+    best = int(rng.integers(n_valid))
+    calls = 0
+    m_max = sqrt(2**n_qubits)
+    while calls < max_calls:
+        marked = [i for i in range(n_valid) if costs[i] < costs[best]]
+        m = 1.0
+        improved = False
+        while calls < max_calls:
+            j = int(rng.integers(ceil(m)))
+            index = measure_once(marked, j)
+            calls += j
+            if index < n_valid and costs[index] < costs[best]:
+                best = index
+                improved = True
+                break
+            m = min(m * 6 / 5, m_max)
+        if not improved:
+            break
+    return best, costs[best], calls
