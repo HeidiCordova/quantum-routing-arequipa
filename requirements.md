@@ -116,8 +116,8 @@ Tipo: **A** = automática (pytest), **M** = manual con evidencia.
 | Prueba | Descripción | Tipo | CA cubiertos | Evidencia | Estado |
 |---|---|---|---|---|---|
 | T00 | Paquete importable, Qiskit/Aer instalados | A | RNF-03 | CI | ✅ |
-| T01 | Matriz válida y coincide con Anexo 4 | A + M | CA-01.1, CA-01.3 | `T01_matriz.png` | ⬜ |
-| T02 | Selección de clientes documentada | M | CA-01.2 | `data/processed/README.md` | ⬜ |
+| T01 | Matriz válida y coincide con Anexo 4 | A + M | CA-01.1, CA-01.3 | [`clientes.csv`](data/raw/clientes.csv), [`distancias.csv`](data/raw/distancias.csv), [`distancias_4c.csv`](data/processed/distancias_4c.csv), [`test_t01_matriz.py`](tests/test_t01_matriz.py), [`T01_matriz.png`](evidence/T01_matriz.png) | ✅ |
+| T02 | Selección de clientes documentada | M | CA-01.2 | [`README.md`](data/processed/README.md) (verificación manual completada) | ✅ |
 | T03 | Fuerza bruta evalúa 24 rutas y halla el óptimo | A | CA-02.1 | `T03_fuerza_bruta.txt` | ⬜ |
 | T04 | Clarke–Wright devuelve ruta válida y su brecha vs. óptimo | A | CA-02.2, CA-02.3 | `T04_cw.txt` | ⬜ |
 | T05 | Codificación biyectiva, estados 24..31 inválidos | A | CA-03.1, CA-03.2 | pytest `tests/test_t05_encoding.py` | ✅ |
