@@ -17,8 +17,8 @@ se guardan en `evidence/` con el mismo ID.
 | T00 | Entorno listo | — | `pytest tests/test_smoke.py` | 3 pruebas en verde | RNF-03 |
 | T01 | Matriz válida | `data/processed/distancias_4c.csv` | Cargar con `load_distance_matrix()`; comparar 5 valores con el Anexo 4 | Matriz 5×5, diagonal 0, valores ≥ 0; los 5 valores coinciden | CA-01.1, CA-01.3 |
 | T02 | Selección documentada | `data/processed/README.md` | Revisión manual | Lista de clientes y criterio (AD-02) | CA-01.2 |
-| T03 | Óptimo exacto | Matriz 5×5 | `brute_force(dist)` | 24 evaluaciones; ruta de costo mínimo | CA-02.1 |
-| T04 | Clarke–Wright | Matriz 5×5 | `clarke_wright(dist)` | Ruta válida; brecha km y % vs. T03 | CA-02.2, CA-02.3 |
+| T03 | Óptimo exacto | Matriz inventada y submatrices de las rutas 1 y 2 | `brute_force(dist)` | 24 evaluaciones por matriz; ruta de costo mínimo | CA-02.1 |
+| T04 | Clarke–Wright | Matriz inventada y submatrices de las rutas 1 y 2 | `clarke_wright(dist)` y comparación con T03 | Ruta válida; brecha km y % vs. T03 | CA-02.2, CA-02.3 |
 | T05 | Codificación | n = 4 | Ida y vuelta para 0..23; revisar 24..31 | Biyección; 24..31 no mapean a rutas | CA-03.1, CA-03.2 |
 | T06 | Oráculo y amplificación | 1 marcado en 5 qubits | Statevector tras oráculo; 4 iteraciones y 1024 shots | Solo el marcado cambia de signo; P ≥ 0,90; mismos conteos con la misma semilla | CA-04.1–04.3 |
 | T07 | Mínimo con Grover | Costos de las 24 rutas | 20 corridas de `grover_minimum()` con semillas 0..19 | ≥ 18 aciertos; llamadas al oráculo registradas | CA-05.1, CA-05.2 |
