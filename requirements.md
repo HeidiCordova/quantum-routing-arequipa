@@ -118,8 +118,8 @@ Tipo: **A** = automática (pytest), **M** = manual con evidencia.
 | T00 | Paquete importable, Qiskit/Aer instalados | A | RNF-03 | CI | ✅ |
 | T01 | Matriz válida y coincide con Anexo 4 | A + M | CA-01.1, CA-01.3 | [`clientes.csv`](data/raw/clientes.csv), [`distancias.csv`](data/raw/distancias.csv), [`distancias_4c.csv`](data/processed/distancias_4c.csv), [`test_t01_matriz.py`](tests/test_t01_matriz.py), [`T01_matriz.png`](evidence/T01_matriz.png) | ✅ |
 | T02 | Selección de clientes documentada | M | CA-01.2 | [`README.md`](data/processed/README.md) (verificación manual completada) | ✅ |
-| T03 | Fuerza bruta evalúa 24 rutas y halla el óptimo | A | CA-02.1 | `T03_fuerza_bruta.txt` | ⬜ |
-| T04 | Clarke–Wright devuelve ruta válida y su brecha vs. óptimo | A | CA-02.2, CA-02.3 | `T04_cw.txt` | ⬜ |
+| T03 | Fuerza bruta evalúa 24 rutas y halla el óptimo | A | CA-02.1 | [`T03_fuerza_bruta.txt`](evidence/T03_fuerza_bruta.txt) | ✅ |
+| T04 | Clarke–Wright devuelve ruta válida y su brecha vs. óptimo | A | CA-02.2, CA-02.3 | [`T04_cw.txt`](evidence/T04_cw.txt) | ✅ |
 | T05 | Codificación biyectiva, estados 24..31 inválidos | A | CA-03.1, CA-03.2 | pytest `tests/test_t05_encoding.py` | ✅ |
 | T06 | Oráculo invierte fase; amplificación ≥ 0,90 reproducible | A | CA-04.1, CA-04.2, CA-04.3 | [`T06_histograma.png`](evidence/T06_histograma.png) (P = 0,999) | ✅ |
 | T07 | Grover-mínimo = fuerza bruta en ≥ 18/20 corridas | A | CA-05.1, CA-05.2 | [`T07_corridas.csv`](evidence/T07_corridas.csv) (20/20, costos de prueba) | ✅ |
