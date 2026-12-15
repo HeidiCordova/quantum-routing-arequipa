@@ -1,0 +1,4 @@
+Método,Ruta,Distancia (km),Error vs. óptimo (km),Error vs. óptimo (%),Evaluaciones / llamadas al oráculo,Qubits,Profundidad del circuito
+Fuerza bruta,0-65-66-17-15-0,21.1674,0.0,0.0,24,—,—
+Clarke–Wright,0-65-66-17-15-0,21.1674,0.0,0.0,121,—,—
+Grover (Dürr–Høyer),0-65-66-17-15-0,21.1674,0.0,0.0,166,5,627

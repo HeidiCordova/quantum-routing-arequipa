@@ -1,0 +1,18 @@
+T09 - Notebook reproducible (CA-07.1, RNF-01, RNF-02)
+
+Comando:
+  jupyter nbconvert --to notebook --execute notebooks/caso_arequipa.ipynb
+
+Fecha de ejecucion: 2026-12-14
+Resultado: termino sin errores
+Tiempo total: 46.8 s (criterio RNF-02: menos de 120 s)
+Conexion a internet: no requerida (usa los CSV de data/processed/)
+
+Entorno: Python 3.13.18 | qiskit 2.6.3 | qiskit-aer 0.18.4
+Maquina: 2 nucleos de CPU, sin GPU (entorno de nube; en una laptop el tiempo puede variar).
+
+Evidencias que genera el notebook en evidence/:
+  T07_corridas_reales.csv, T07_corridas_reales_b.csv
+  T08_tabla.csv, T08_tabla_b.csv, T08_barras.png, T08_histograma.png
+
+Nota: ejecutar de nuevo en la laptop del equipo y reemplazar el tiempo de esta linea por el medido alli.
