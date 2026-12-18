@@ -16,6 +16,7 @@ OSRM_URL = "http://router.project-osrm.org/table/v1/driving/{coordinates}?annota
 SUBMATRICES = {
     "distancias_4c.csv": ["0", "60", "66", "65", "17"],
     "distancias_4c_b.csv": ["0", "66", "65", "17", "15"],
+    "distancias_5c.csv": ["0", "60", "66", "65", "17", "15"],
 }
 
 
